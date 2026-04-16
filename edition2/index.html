@@ -739,10 +739,23 @@
     .features-strip { grid-template-columns: repeat(2, 1fr); }
     .site-footer { grid-template-columns: 1fr 1fr; gap: 40px; }
   }
+  .mobile-menu-btn { display: none; }
   @media (max-width: 768px) {
     header { padding: 0 20px; }
     .topbar { padding: 8px 20px; }
-    nav { display: none; }
+    .mobile-menu-btn { display: block; background: none; border: none; color: var(--ink); font-size: 28px; cursor: pointer; }
+    .header-cta { display: none; }
+    nav { 
+      position: absolute; top: 72px; left: 0; width: 100%;
+      background: var(--white);
+      flex-direction: column; align-items: stretch;
+      padding: 0; max-height: 0; border-bottom: 0px solid var(--border);
+      overflow: hidden; transition: max-height 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    nav.active { max-height: 350px; border-bottom-width: 1px; }
+    nav .nav-btn { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--border); width: 100%; }
+    nav .nav-btn::after { display: none; }
     .home-hero-left { padding: 48px 24px; }
     .home-section, .products-page, .global-page, .about-page section { padding: 48px 24px; }
     .products-main-grid { grid-template-columns: 1fr; }
@@ -786,6 +799,7 @@
   </nav>
 
   <button class="header-cta" onclick="showPage('contact')">Request Quote</button>
+  <button class="mobile-menu-btn" onclick="document.querySelector('nav').classList.toggle('active')">☰</button>
 </header>
 
 <!-- ══════════════════════
@@ -1499,6 +1513,7 @@
 <script>
   // ── Page Router ──
   function showPage(pageId) {
+    document.querySelector('nav').classList.remove('active');
     // Hide all
     document.querySelectorAll('.page').forEach(p => {
       p.classList.remove('active', 'page-enter');
