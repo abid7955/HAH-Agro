@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.A.H AGRO FRESH — Global Fruit Trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --offwhite: #f8f6f0;
+    --paper: #fdf8ee;
+    --citrus: #ff6b1a;
+    --orange-lt: #ff8c42;
+    --lemon: #f5c518;
+    --lime: #4caf23;
+    --lime-lt: #6fcf35;
+    --ink: #111111;
+    --ink-60: rgba(17,17,17,0.6);
+    --ink-30: rgba(17,17,17,0.3);
+    --ink-10: rgba(17,17,17,0.07);
+    --border: rgba(17,17,17,0.1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--ink);
+    padding: 10px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .topbar-text {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .topbar-text span { color: var(--lemon); }
+
+  /* ── HEADER / NAV ── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--ink);
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--citrus);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 17px;
+    letter-spacing: 1px; text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .logo-sub {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ink-60); font-weight: 400; font-family: 'Space Grotesk', sans-serif;
+  }
+
+  nav {
+    display: flex; gap: 4px;
+  }
+  .nav-btn {
+    padding: 8px 20px;
+    font-size: 13px; font-weight: 500;
+    font-family: 'Space Grotesk', sans-serif;
+    background: none; border: none;
+    color: var(--ink-60);
+    cursor: pointer;
+    border-radius: 0;
+    transition: color 0.2s, background 0.2s;
+    letter-spacing: 0.3px;
+    position: relative;
+  }
+  .nav-btn::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 20px; right: 20px;
+    height: 2px; background: var(--citrus);
+    transform: scaleX(0); transition: transform 0.2s;
+  }
+  .nav-btn:hover { color: var(--ink); }
+  .nav-btn:hover::after, .nav-btn.active::after { transform: scaleX(1); }
+  .nav-btn.active { color: var(--ink); }
+
+  .header-cta {
+    background: var(--citrus);
+    color: white;
+    padding: 10px 24px;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 600; border: none; cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: background 0.2s;
+  }
+  .header-cta:hover { background: var(--orange-lt); }
+
+  /* ── PAGE TRANSITIONS ── */
+  .page-enter {
+    animation: pageIn 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ══════════════════════════════
+     HOME PAGE
+  ══════════════════════════════ */
+  .home-hero {
+    background: var(--paper);
+    min-height: calc(100vh - 110px);
+    display: grid; grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .home-hero-left {
+    padding: 80px 48px 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--lemon);
+    color: var(--ink);
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600;
+    padding: 6px 16px;
+    margin-bottom: 40px;
+    width: fit-content;
+  }
+
+  .home-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(56px, 6vw, 90px);
+    line-height: 0.95;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+  .home-title .accent { color: var(--citrus); font-style: italic; }
+  .home-title .block {
+    display: block;
+  }
+
+  .home-sub {
+    font-size: 16px; line-height: 1.7; font-weight: 300;
+    color: var(--ink-60);
+    max-width: 460px;
+    margin-bottom: 48px;
+  }
+
+  .home-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .cta-primary {
+    background: var(--citrus); color: white;
+    padding: 16px 36px;
+    font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 600; border: none; cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .cta-primary:hover { background: var(--orange-lt); transform: translateY(-2px); }
+
+  .cta-secondary {
+    background: none; color: var(--ink);
+    padding: 16px 36px;
+    font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 600; border: 2px solid var(--ink); cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.2s;
+  }
+  .cta-secondary:hover { background: var(--ink); color: white; }
+
+  .home-stats-strip {
+    display: flex; gap: 0;
+    margin-top: 64px;
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+  }
+  .hs-item {
+    flex: 1;
+    padding-right: 32px;
+    border-right: 1px solid var(--border);
+    margin-right: 32px;
+  }
+  .hs-item:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+  .hs-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px; font-weight: 800;
+    color: var(--ink); line-height: 1;
+  }
+  .hs-num .unit { font-size: 22px; color: var(--citrus); }
+  .hs-label { font-size: 12px; color: var(--ink-60); margin-top: 6px; letter-spacing: 0.5px; }
+
+  /* Hero right — visual panel */
+  .home-hero-right {
+    background: var(--ink);
+    position: relative; overflow: hidden;
+    display: flex; align-items: stretch;
+  }
+
+  .fruit-showcase {
+    width: 100%; display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fruit-cell {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.4s;
+  }
+  .fruit-cell:hover { z-index: 2; transform: scale(1.02); }
+
+  .fruit-cell.fc1 { background: linear-gradient(135deg, #3d0e0e, #1a0505); }
+  .fruit-cell.fc2 { background: linear-gradient(135deg, #1a2e0e, #0a1a05); }
+  .fruit-cell.fc3 { background: linear-gradient(135deg, #2e1a00, #1a0e00); }
+  .fruit-cell.fc4 { background: linear-gradient(135deg, #1a1040, #0e0820); }
+
+  .fruit-emoji-lg { font-size: 80px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5)); }
+
+  .fruit-cell-label {
+    position: absolute; bottom: 20px; left: 20px; right: 20px;
+  }
+  .fcl-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px; font-weight: 700;
+    color: white;
+  }
+  .fcl-origin { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; letter-spacing: 1px; }
+
+  .hero-tag {
+    position: absolute; top: 24px; right: 24px;
+    background: var(--lemon);
+    color: var(--ink);
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    padding: 6px 12px; text-transform: uppercase;
+    z-index: 3;
+  }
+
+  /* ── Home features strip ── */
+  .features-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-cell {
+    padding: 40px 32px;
+    border-right: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .feature-cell:last-child { border-right: none; }
+  .feature-cell:hover { background: var(--offwhite); }
+  .fc-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+  .fc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .fc-text { font-size: 13px; line-height: 1.6; color: var(--ink-60); font-weight: 300; }
+
+  /* ── Home featured products ── */
+  .home-section {
+    padding: 80px 60px;
+  }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 48px;
+  }
+  .sh-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--citrus); font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .sh-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px; line-height: 1.1;
+    color: var(--ink);
+  }
+  .sh-title em { color: var(--citrus); }
+  .sh-link {
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 600; color: var(--citrus);
+    background: none; border: none; cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.2s;
+    text-decoration: none;
+  }
+  .sh-link:hover { gap: 14px; }
+
+  .home-products-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .hp-card {
+    background: var(--offwhite);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .hp-card:hover {
+    border-color: var(--citrus);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(255,107,26,0.12);
+  }
+  .hp-photo {
+    width: 100%; height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .hp-card:hover .hp-photo { transform: scale(1.04); }
+  .hp-card-body { padding: 24px 28px 28px; }
+  .hp-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 700; margin-bottom: 6px;
+  }
+  .hp-origin { font-size: 12px; color: var(--citrus); letter-spacing: 1px; font-weight: 500; }
+  .hp-desc { font-size: 13px; color: var(--ink-60); margin-top: 12px; line-height: 1.6; font-weight: 300; }
+
+  /* ── CTA Band ── */
+  .cta-band {
+    background: var(--citrus);
+    padding: 80px 60px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 40px; align-items: center;
+  }
+  .cta-band-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px; color: white; line-height: 1.1;
+  }
+  .cta-band-sub { font-size: 16px; color: rgba(255,255,255,0.7); margin-top: 12px; font-weight: 300; }
+  .cta-band-btn {
+    background: white; color: var(--citrus);
+    padding: 18px 44px;
+    font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 700; border: none; cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    white-space: nowrap;
+    transition: transform 0.2s;
+  }
+  .cta-band-btn:hover { transform: scale(1.03); }
+
+  /* ══════════════════════════════
+     PRODUCTS PAGE
+  ══════════════════════════════ */
+  .products-page { padding: 60px; }
+  .pg-header {
+    margin-bottom: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: start;
+  }
+  .pg-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--citrus); font-weight: 600; margin-bottom: 16px; }
+  .pg-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px; line-height: 1.0;
+  }
+  .pg-title em { color: var(--citrus); }
+  .pg-desc { font-size: 16px; color: var(--ink-60); line-height: 1.7; font-weight: 300; margin-top: 16px; }
+
+  .filter-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .filter-tab {
+    padding: 8px 20px;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 600; border: 2px solid var(--border);
+    background: none; cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.2s;
+    color: var(--ink-60);
+  }
+  .filter-tab:hover, .filter-tab.active {
+    border-color: var(--citrus);
+    background: var(--citrus); color: white;
+  }
+
+  .products-main-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .pmc {
+    background: var(--offwhite);
+    border: 1px solid transparent;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .pmc-photo {
+    width: 100%; height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .pmc:hover .pmc-photo { transform: scale(1.04); }
+  .pmc-body { padding: 32px 40px 40px; }
+  .pmc::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--citrus);
+    transform: scaleX(0); transition: transform 0.3s;
+    transform-origin: left;
+    z-index: 2;
+  }
+  .pmc:hover { background: white; box-shadow: 0 4px 40px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .pmc:hover::before { transform: scaleX(1); }
+
+  .pmc-emoji { display: none; } /* replaced by photos */
+  .pmc-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .pmc-variety { font-size: 12px; color: var(--citrus); letter-spacing: 1px; font-weight: 600; margin-bottom: 16px; }
+  .pmc-desc { font-size: 14px; color: var(--ink-60); line-height: 1.7; font-weight: 300; margin-bottom: 24px; }
+  .pmc-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pmc-tag {
+    font-size: 11px; padding: 4px 12px;
+    background: var(--ink-10); color: var(--ink-60);
+    font-weight: 500; letter-spacing: 0.5px;
+  }
+  .pmc-origin-flag { font-size: 11px; letter-spacing: 1px; color: var(--ink-30); margin-top: 16px; }
+
+  /* ══════════════════════════════
+     ABOUT PAGE
+  ══════════════════════════════ */
+  .about-page { }
+
+  .about-hero-strip {
+    background: var(--ink);
+    padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .ahs-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 64px; color: white; line-height: 1.0;
+  }
+  .ahs-title em { color: var(--lemon); }
+  .ahs-text { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.8; font-weight: 300; }
+  .ahs-text + .ahs-text { margin-top: 20px; }
+
+  .about-values {
+    padding: 80px 60px;
+    background: var(--paper);
+  }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+  .val-card {
+    background: white;
+    padding: 48px 40px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .val-card:hover { border-color: var(--lime); }
+  .val-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 64px; font-weight: 800;
+    color: var(--ink-10); line-height: 1;
+    margin-bottom: 24px;
+  }
+  .val-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .val-text { font-size: 14px; color: var(--ink-60); line-height: 1.7; font-weight: 300; }
+
+  .about-timeline {
+    padding: 80px 60px;
+    background: white;
+  }
+  .timeline { margin-top: 48px; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 80px; top: 0; bottom: 0; width: 1px;
+    background: var(--border);
+  }
+  .tl-item { display: grid; grid-template-columns: 80px 1fr; gap: 40px; margin-bottom: 48px; position: relative; }
+  .tl-year {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 800;
+    color: var(--citrus);
+    padding-top: 4px; text-align: right;
+    padding-right: 20px;
+  }
+  .tl-content { padding-left: 40px; }
+  .tl-content::before {
+    content: ''; position: absolute;
+    left: 76px; top: 8px;
+    width: 8px; height: 8px;
+    background: var(--citrus); border-radius: 50%;
+  }
+  .tl-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .tl-text { font-size: 14px; color: var(--ink-60); line-height: 1.7; font-weight: 300; }
+
+  .about-team {
+    padding: 80px 60px;
+    background: var(--paper);
+  }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .team-card {
+    background: white;
+    padding: 40px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  .team-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+  .team-avatar {
+    width: 80px; height: 80px;
+    background: var(--citrus);
+    margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .team-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .team-role { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--citrus); font-weight: 600; margin-bottom: 16px; }
+  .team-bio { font-size: 13px; color: var(--ink-60); line-height: 1.6; font-weight: 300; }
+
+  /* ══════════════════════════════
+     GLOBAL PAGE
+  ══════════════════════════════ */
+  .global-page { padding: 60px; }
+
+  .global-hero {
+    background: var(--lime);
+    padding: 80px;
+    margin-bottom: 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .gh-title { font-family: 'Instrument Serif', serif; font-size: 60px; line-height: 1.0; color: white; }
+  .gh-text { font-size: 16px; color: rgba(255,255,255,0.8); line-height: 1.7; font-weight: 300; }
+
+  .regions-detailed { display: flex; flex-direction: column; gap: 2px; }
+  .region-row {
+    background: var(--offwhite);
+    padding: 40px;
+    display: grid; grid-template-columns: 80px 1fr 1fr 1fr;
+    gap: 40px; align-items: center;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  .region-row:hover { background: white; border-color: var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .rr-flag { font-size: 40px; }
+  .rr-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+  .rr-countries { font-size: 13px; color: var(--ink-60); line-height: 1.6; font-weight: 300; }
+  .rr-fruits { }
+  .rr-fruits-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-30); margin-bottom: 8px; }
+  .rr-fruit-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rr-chip {
+    font-size: 11px; padding: 3px 10px;
+    background: var(--ink); color: white;
+    font-weight: 600; letter-spacing: 0.5px;
+  }
+  .rr-status {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--lime); font-weight: 600;
+  }
+  .rr-status::before {
+    content: ''; display: block;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--lime);
+  }
+
+  .sourcing-section {
+    margin-top: 60px;
+    padding-top: 60px;
+    border-top: 1px solid var(--border);
+  }
+  .sourcing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+  .src-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .src-card::after {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 4px; height: 100%;
+    background: var(--citrus);
+    transform: scaleY(0); transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .src-card:hover::after { transform: scaleY(1); }
+  .src-card:hover { box-shadow: 0 4px 30px rgba(0,0,0,0.08); }
+  .src-flag { font-size: 32px; margin-bottom: 16px; }
+  .src-country { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .src-fruits { font-size: 13px; color: var(--ink-60); line-height: 1.6; font-weight: 300; }
+
+  /* ══════════════════════════════
+     CONTACT PAGE
+  ══════════════════════════════ */
+  .contact-page {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 110px);
+  }
+  .cp-left {
+    background: var(--ink);
+    padding: 80px 60px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cp-title { font-family: 'Instrument Serif', serif; font-size: 56px; color: white; line-height: 1.0; }
+  .cp-title em { color: var(--lemon); }
+  .cp-desc { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-top: 24px; font-weight: 300; }
+
+  .cp-info { margin-top: 60px; display: flex; flex-direction: column; gap: 32px; }
+  .cp-info-item { display: flex; gap: 20px; }
+  .cpii-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .cpii-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+  .cpii-val { font-size: 15px; color: white; margin-top: 4px; }
+
+  .cp-social { margin-top: auto; display: flex; gap: 16px; }
+  .cp-soc-btn {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white; padding: 10px 20px;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .cp-soc-btn:hover { background: rgba(255,255,255,0.12); }
+
+  .cp-right {
+    padding: 80px 60px;
+    background: var(--paper);
+  }
+  .cp-form-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .cp-form-sub { font-size: 14px; color: var(--ink-60); margin-bottom: 40px; }
+
+  .cp-form { display: flex; flex-direction: column; gap: 20px; }
+  .cf-group { display: flex; flex-direction: column; gap: 6px; }
+  .cf-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--ink-60); }
+  .cf-input, .cf-select, .cf-textarea {
+    background: white; border: 1px solid var(--border);
+    padding: 14px 16px; font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; color: var(--ink); outline: none;
+    transition: border-color 0.2s;
+  }
+  .cf-input:focus, .cf-select:focus, .cf-textarea:focus { border-color: var(--citrus); }
+  .cf-select { appearance: none; }
+  .cf-textarea { resize: vertical; min-height: 120px; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .cf-submit {
+    background: var(--citrus); color: white;
+    padding: 16px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 700; border: none; cursor: pointer;
+    font-family: 'Syne', sans-serif; transition: background 0.2s;
+  }
+  .cf-submit:hover { background: var(--orange-lt); }
+
+  .cf-wa {
+    background: #25D366; color: white;
+    padding: 16px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 700; border: none; cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .cf-wa:hover { background: #1ebe5d; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--ink);
+    padding: 60px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    border-top: 3px solid var(--citrus);
+  }
+  .sf-brand { }
+  .sf-logo { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: white; letter-spacing: 1px; }
+  .sf-logo span { color: var(--citrus); }
+  .sf-tagline { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; line-height: 1.6; font-weight: 300; max-width: 280px; }
+  .sf-col-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); font-weight: 600; margin-bottom: 20px; }
+  .sf-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .sf-links button {
+    font-size: 14px; color: rgba(255,255,255,0.6); background: none; border: none; cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif; padding: 0; text-align: left;
+    transition: color 0.2s;
+  }
+  .sf-links button:hover { color: white; }
+  .sf-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 24px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--ink);
+  }
+  .sf-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-in { opacity: 0; transition: opacity 0.6s ease; }
+  .fade-in.visible { opacity: 1; }
+
+  /* stagger */
+  .stagger-grid > * { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .stagger-grid.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.05s; }
+  .stagger-grid.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.1s; }
+  .stagger-grid.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.15s; }
+  .stagger-grid.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.2s; }
+  .stagger-grid.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.25s; }
+  .stagger-grid.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.3s; }
+
+  @media (max-width: 1024px) {
+    .home-hero { grid-template-columns: 1fr; }
+    .home-hero-right { min-height: 400px; }
+    .home-products-row { grid-template-columns: repeat(2, 1fr); }
+    .features-strip { grid-template-columns: repeat(2, 1fr); }
+    .site-footer { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    .topbar { padding: 8px 20px; }
+    nav { display: none; }
+    .home-hero-left { padding: 48px 24px; }
+    .home-section, .products-page, .global-page, .about-page section { padding: 48px 24px; }
+    .products-main-grid { grid-template-columns: 1fr; }
+    .about-hero-strip { grid-template-columns: 1fr; padding: 60px 24px; gap: 32px; }
+    .values-grid, .team-grid { grid-template-columns: 1fr; }
+    .regions-detailed .region-row { grid-template-columns: 60px 1fr; }
+    .rr-status, .rr-fruits { display: none; }
+    .sourcing-grid { grid-template-columns: 1fr 1fr; }
+    .contact-page { grid-template-columns: 1fr; }
+    .site-footer { grid-template-columns: 1fr; padding: 48px 24px; }
+    .cta-band { grid-template-columns: 1fr; padding: 48px 24px; }
+    .gh-title { font-size: 40px; }
+    .global-hero { grid-template-columns: 1fr; padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<div class="topbar">
+  <span class="topbar-text">🌍 Sourcing from <span>20+ Countries</span> · Mumbai Based</span>
+  <span class="topbar-text">APEDA Certified &nbsp;|&nbsp; FSSAI Licensed &nbsp;|&nbsp; HACCP Compliant</span>
+</div>
+
+<!-- ── HEADER ── -->
+<header>
+  <a class="logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">🌿</div>
+    <div>
+      <div class="logo-text">H.A.H AGRO</div>
+      <div class="logo-sub">Fresh · Import · Export</div>
+    </div>
+  </a>
+
+  <nav>
+    <button class="nav-btn active" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('products')">Products</button>
+    <button class="nav-btn" onclick="showPage('global')">Global Reach</button>
+    <button class="nav-btn" onclick="showPage('about')">About Us</button>
+    <button class="nav-btn" onclick="showPage('contact')">Contact</button>
+  </nav>
+
+  <button class="header-cta" onclick="showPage('contact')">Request Quote</button>
+</header>
+
+<!-- ══════════════════════
+     HOME PAGE
+══════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <div class="home-hero">
+    <div class="home-hero-left">
+      <div class="hero-badge">🍊 Mumbai's Premier Fruit Trader</div>
+      <h1 class="home-title">
+        <span class="block">The World's</span>
+        <span class="block accent">Freshest</span>
+        <span class="block">Fruits,</span>
+        <span class="block">Delivered.</span>
+      </h1>
+      <p class="home-sub">H.A.H AGRO connects the finest orchards globally with importers, distributors, and retailers worldwide. Cold chain precision. Farm-direct sourcing. Mumbai-headquartered.</p>
+      <div class="home-ctas">
+        <button class="cta-primary" onclick="showPage('products')">
+          Explore Products →
+        </button>
+        <button class="cta-secondary" onclick="showPage('contact')">Get a Quote</button>
+      </div>
+      <div class="home-stats-strip">
+        <div class="hs-item">
+          <div class="hs-num">20<span class="unit">+</span></div>
+          <div class="hs-label">Countries Served</div>
+        </div>
+        <div class="hs-item">
+          <div class="hs-num">50<span class="unit">+</span></div>
+          <div class="hs-label">Fruit Varieties</div>
+        </div>
+        <div class="hs-item">
+          <div class="hs-num">7<span class="unit">yrs</span></div>
+          <div class="hs-label">Trading Experience</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-hero-right">
+      <div class="hero-tag">Farm to Table ✓</div>
+      <div class="fruit-showcase">
+        <div class="fruit-cell fc1">
+          <span class="fruit-emoji-lg">🍎</span>
+          <div class="fruit-cell-label">
+            <div class="fcl-name">Royal Gala Apple</div>
+            <div class="fcl-origin">NEW ZEALAND · USA</div>
+          </div>
+        </div>
+        <div class="fruit-cell fc2">
+          <span class="fruit-emoji-lg">🥝</span>
+          <div class="fruit-cell-label">
+            <div class="fcl-name">Gold Kiwifruit</div>
+            <div class="fcl-origin">CHILE · NEW ZEALAND</div>
+          </div>
+        </div>
+        <div class="fruit-cell fc3">
+          <span class="fruit-emoji-lg">🥭</span>
+          <div class="fruit-cell-label">
+            <div class="fcl-name">Alphonso Mango</div>
+            <div class="fcl-origin">RATNAGIRI · INDIA</div>
+          </div>
+        </div>
+        <div class="fruit-cell fc4">
+          <span class="fruit-emoji-lg">🍇</span>
+          <div class="fruit-cell-label">
+            <div class="fcl-name">Seedless Grapes</div>
+            <div class="fcl-origin">NASHIK · INDIA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Strip -->
+  <div class="features-strip fade-up">
+    <div class="feature-cell">
+      <span class="fc-icon">❄️</span>
+      <div class="fc-title">Cold Chain</div>
+      <p class="fc-text">End-to-end temperature-controlled logistics. −2°C storage to reefer delivery.</p>
+    </div>
+    <div class="feature-cell">
+      <span class="fc-icon">🌍</span>
+      <div class="fc-title">Global Sourcing</div>
+      <p class="fc-text">Direct farm relationships across 15+ countries for the best variety and pricing.</p>
+    </div>
+    <div class="feature-cell">
+      <span class="fc-icon">🔬</span>
+      <div class="fc-title">Quality Tested</div>
+      <p class="fc-text">Brix testing, pesticide residue checks, and visual grading on every shipment.</p>
+    </div>
+    <div class="feature-cell">
+      <span class="fc-icon">📋</span>
+      <div class="fc-title">Full Documentation</div>
+      <p class="fc-text">APEDA, FSSAI, and phytosanitary certificates handled in-house by our team.</p>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <div class="home-section">
+    <div class="section-header">
+      <div>
+        <div class="sh-label">Our Range</div>
+        <h2 class="sh-title">Featured <em>Fruits</em></h2>
+      </div>
+      <button class="sh-link" onclick="showPage('products')">View All Products →</button>
+    </div>
+    <div class="home-products-row stagger-grid">
+      <div class="hp-card" onclick="showPage('products')">
+        <img class="hp-photo" src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500&q=80&fit=crop" alt="Premium Apples" loading="lazy">
+        <div class="hp-card-body">
+          <div class="hp-name">Premium Apples</div>
+          <div class="hp-origin">NZ · USA · India</div>
+          <p class="hp-desc">Fuji, Gala, Granny Smith — multiple varieties available year-round with consistent cold-chain supply.</p>
+        </div>
+      </div>
+      <div class="hp-card" onclick="showPage('products')">
+        <img class="hp-photo" src="https://images.unsplash.com/photo-1585059895524-72359e06133a?w=500&q=80&fit=crop" alt="Kiwifruit" loading="lazy">
+        <div class="hp-card-body">
+          <div class="hp-name">Kiwifruit</div>
+          <div class="hp-origin">New Zealand · Chile</div>
+          <p class="hp-desc">Gold and green varieties. High-demand in Gulf and Southeast Asian markets.</p>
+        </div>
+      </div>
+      <div class="hp-card" onclick="showPage('products')">
+        <img class="hp-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=500&q=80&fit=crop" alt="Indian Mangoes" loading="lazy">
+        <div class="hp-card-body">
+          <div class="hp-name">Indian Mangoes</div>
+          <div class="hp-origin">Ratnagiri, India</div>
+          <p class="hp-desc">GI-tagged Alphonso. Exported to UAE, UK & USA. Seasonal peak April–June.</p>
+        </div>
+      </div>
+      <div class="hp-card" onclick="showPage('products')">
+        <img class="hp-photo" src="https://images.unsplash.com/photo-1547514701-42782101795e?w=500&q=80&fit=crop" alt="Citrus Range" loading="lazy">
+        <div class="hp-card-body">
+          <div class="hp-name">Citrus Range</div>
+          <div class="hp-origin">Egypt · South Africa</div>
+          <p class="hp-desc">Navel oranges and mandarins with high Brix content. Sourced from certified growers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Band -->
+  <div class="cta-band fade-up">
+    <div>
+      <h2 class="cta-band-title">Ready to Source<br>Premium Fresh Fruits?</h2>
+      <p class="cta-band-sub">Tell us your market, your volume, and your timeline. We'll handle the rest.</p>
+    </div>
+    <button class="cta-band-btn" onclick="showPage('contact')">Start Your Enquiry</button>
+  </div>
+
+</div>
+
+<!-- ══════════════════════
+     PRODUCTS PAGE
+══════════════════════ -->
+<div id="page-products" class="page">
+  <div class="products-page">
+    <div class="pg-header">
+      <div>
+        <div class="pg-label">Our Catalogue</div>
+        <h1 class="pg-title">Fresh Fruits,<br><em>Worldwide</em></h1>
+      </div>
+      <div>
+        <p class="pg-desc">From hand-picked mangoes in Ratnagiri to kiwifruit off the orchards of New Zealand — our portfolio covers the world's most in-demand fresh fruit categories with year-round availability and cold-chain supply.</p>
+        <button class="cta-primary" style="margin-top:24px;" onclick="showPage('contact')">Request Full Catalogue →</button>
+      </div>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('all', this)">All Fruits</button>
+      <button class="filter-tab" onclick="filterProducts('indian', this)">Indian Origin</button>
+      <button class="filter-tab" onclick="filterProducts('imported', this)">Imported</button>
+      <button class="filter-tab" onclick="filterProducts('tropical', this)">Tropical</button>
+      <button class="filter-tab" onclick="filterProducts('citrus', this)">Citrus</button>
+    </div>
+
+    <div class="products-main-grid stagger-grid" id="products-grid">
+
+      <div class="pmc" data-cat="indian">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&q=80&fit=crop" alt="Alphonso Mango" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Alphonso Mango</div>
+          <div class="pmc-variety">Ratnagiri GI · King of Mangoes</div>
+          <p class="pmc-desc">India's most celebrated mango variety — GI tagged, with a rich aroma and non-fibrous pulp. Exported to UAE, UK, USA and Southeast Asia. Seasonal availability April–June.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">Export Ready</span>
+            <span class="pmc-tag">GI Tagged</span>
+            <span class="pmc-tag">Premium</span>
+          </div>
+          <div class="pmc-origin-flag">🇮🇳 Ratnagiri, Maharashtra · India</div>
+        </div>
+      </div>
+
+      <div class="pmc" data-cat="indian">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&q=80&fit=crop" alt="Thompson Seedless Grapes" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Thompson Seedless Grapes</div>
+          <div class="pmc-variety">Nashik Valley · Premium Table Grape</div>
+          <p class="pmc-desc">India's flagship export grape. Crisp texture with a balanced sweet-acidic profile. Supplied to Russia, Netherlands, Middle East, and Southeast Asia.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">Year-Round</span>
+            <span class="pmc-tag">Cold Storage</span>
+            <span class="pmc-tag">APEDA Cert.</span>
+          </div>
+          <div class="pmc-origin-flag">🇮🇳 Nashik, Maharashtra · India</div>
+        </div>
+      </div>
+
+      <div class="pmc" data-cat="indian">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=600&q=80&fit=crop" alt="Cavendish Banana" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Cavendish Banana</div>
+          <div class="pmc-variety">Grade A · Controlled Ripening</div>
+          <p class="pmc-desc">Premium Grade A Cavendish with controlled ripening technology. Distributed to supermarkets and HORECA chains across India and the Gulf.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">HORECA</span>
+            <span class="pmc-tag">Retail</span>
+            <span class="pmc-tag">Year-Round</span>
+          </div>
+          <div class="pmc-origin-flag">🇮🇳 India · 🇵🇭 Philippines</div>
+        </div>
+      </div>
+
+      <div class="pmc" data-cat="imported">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&q=80&fit=crop" alt="Royal Gala Apple" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Royal Gala Apple</div>
+          <div class="pmc-variety">Premium Grade · Multiple Varieties</div>
+          <p class="pmc-desc">Crisp, sweet, bi-colored Gala from New Zealand's Hawke's Bay and Washington State, USA. Year-round supply with cold-chain continuity. Fuji, Granny Smith also available.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">Year-Round</span>
+            <span class="pmc-tag">B2B</span>
+            <span class="pmc-tag">Multiple Grades</span>
+          </div>
+          <div class="pmc-origin-flag">🇳🇿 New Zealand · 🇺🇸 USA</div>
+        </div>
+      </div>
+
+      <div class="pmc" data-cat="imported">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1585059895524-72359e06133a?w=600&q=80&fit=crop" alt="Gold Kiwifruit" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Gold Kiwifruit</div>
+          <div class="pmc-variety">Zespri SunGold · Premium</div>
+          <p class="pmc-desc">The premium gold variety with tropical sweetness and smooth skin. Highly sought-after in Gulf and Southeast Asian markets. Green kiwi also available.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">High Demand</span>
+            <span class="pmc-tag">Gulf Market</span>
+            <span class="pmc-tag">Premium</span>
+          </div>
+          <div class="pmc-origin-flag">🇳🇿 New Zealand · 🇨🇱 Chile</div>
+        </div>
+      </div>
+
+      <div class="pmc" data-cat="citrus">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1547514701-42782101795e?w=600&q=80&fit=crop" alt="Navel Orange" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Navel Orange</div>
+          <div class="pmc-variety">Egyptian Navel · High Brix</div>
+          <p class="pmc-desc">Premium navel oranges with naturally high Brix content and deep color. Sourced direct from certified Egyptian growers. South African navel also stocked seasonally.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">High Brix</span>
+            <span class="pmc-tag">Certified Farm</span>
+            <span class="pmc-tag">Seasonal</span>
+          </div>
+          <div class="pmc-origin-flag">🇪🇬 Egypt · 🇿🇦 South Africa</div>
+        </div>
+      </div>
+
+      <div class="pmc" data-cat="tropical">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600&q=80&fit=crop" alt="Pineapple" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Pineapple</div>
+          <div class="pmc-variety">MD2 · Sweet Gold</div>
+          <p class="pmc-desc">MD2 Sweet Gold variety — the global standard for premium pineapple. Vibrant yellow flesh, high sweetness, low acidity. Sourced from Thailand and Costa Rica.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">Tropical</span>
+            <span class="pmc-tag">HORECA</span>
+            <span class="pmc-tag">Retail</span>
+          </div>
+          <div class="pmc-origin-flag">🇹🇭 Thailand · 🇨🇷 Costa Rica</div>
+        </div>
+      </div>
+
+      <div class="pmc" data-cat="tropical">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1519162808019-7de1683fa2ad?w=600&q=80&fit=crop" alt="Hass Avocado" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Hass Avocado</div>
+          <div class="pmc-variety">Hass Variety · Class 1</div>
+          <p class="pmc-desc">Class 1 Hass avocado with creamy texture and rich flavor profile. Growing rapidly in demand across Indian metro markets and Gulf hospitality sector.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">High Growth</span>
+            <span class="pmc-tag">Premium</span>
+            <span class="pmc-tag">Hospitality</span>
+          </div>
+          <div class="pmc-origin-flag">🇰🇪 Kenya · 🇵🇪 Peru</div>
+        </div>
+      </div>
+
+      <div class="pmc" data-cat="citrus">
+        <img class="pmc-photo" src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&q=80&fit=crop" alt="Persian Lemon" loading="lazy">
+        <div class="pmc-body">
+          <div class="pmc-name">Persian Lemon</div>
+          <div class="pmc-variety">Seedless · High Juice Yield</div>
+          <p class="pmc-desc">Seedless Persian (Tahiti) lemon with excellent shelf life and high juice content. Staple for HORECA, juice bars, and institutional buyers. Consistent year-round availability.</p>
+          <div class="pmc-tags">
+            <span class="pmc-tag">Year-Round</span>
+            <span class="pmc-tag">HORECA</span>
+            <span class="pmc-tag">Seedless</span>
+          </div>
+          <div class="pmc-origin-flag">🇧🇷 Brazil · 🇿🇦 South Africa</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     GLOBAL PAGE
+══════════════════════ -->
+<div id="page-global" class="page">
+  <div class="global-page">
+
+    <div class="global-hero fade-up">
+      <div>
+        <h1 class="gh-title">Trading Across<br>4 Continents</h1>
+      </div>
+      <div>
+        <p class="gh-text">From Mumbai's Jawaharlal Nehru Port, H.A.H AGRO supplies fresh fruit to importers, distributors, supermarkets and HORECA across the Middle East, Europe, Southeast Asia and domestic India.</p>
+        <button class="cta-primary" style="margin-top:24px;background:white;color:var(--lime);" onclick="showPage('contact')">Become a Trading Partner →</button>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ink-30);margin-bottom:20px;">Export Destinations</h3>
+
+    <div class="regions-detailed stagger-grid">
+      <div class="region-row">
+        <span class="rr-flag">🇦🇪</span>
+        <div>
+          <div class="rr-name">Middle East</div>
+        </div>
+        <div class="rr-countries">UAE · Saudi Arabia · Qatar<br>Kuwait · Bahrain · Oman</div>
+        <div class="rr-fruits">
+          <div class="rr-fruits-label">Key Products</div>
+          <div class="rr-fruit-chips">
+            <span class="rr-chip">Mangoes</span>
+            <span class="rr-chip">Grapes</span>
+            <span class="rr-chip">Kiwi</span>
+          </div>
+        </div>
+        <div class="rr-status">Active</div>
+      </div>
+
+      <div class="region-row">
+        <span class="rr-flag">🇬🇧</span>
+        <div>
+          <div class="rr-name">Europe</div>
+        </div>
+        <div class="rr-countries">United Kingdom · Netherlands<br>Germany · Belgium · France</div>
+        <div class="rr-fruits">
+          <div class="rr-fruits-label">Key Products</div>
+          <div class="rr-fruit-chips">
+            <span class="rr-chip">Alphonso</span>
+            <span class="rr-chip">Grapes</span>
+            <span class="rr-chip">Citrus</span>
+          </div>
+        </div>
+        <div class="rr-status">Active</div>
+      </div>
+
+      <div class="region-row">
+        <span class="rr-flag">🇸🇬</span>
+        <div>
+          <div class="rr-name">Southeast Asia</div>
+        </div>
+        <div class="rr-countries">Singapore · Malaysia<br>Thailand · Hong Kong</div>
+        <div class="rr-fruits">
+          <div class="rr-fruits-label">Key Products</div>
+          <div class="rr-fruit-chips">
+            <span class="rr-chip">Mangoes</span>
+            <span class="rr-chip">Apples</span>
+            <span class="rr-chip">Bananas</span>
+          </div>
+        </div>
+        <div class="rr-status">Growing</div>
+      </div>
+
+      <div class="region-row">
+        <span class="rr-flag">🇮🇳</span>
+        <div>
+          <div class="rr-name">Domestic India</div>
+        </div>
+        <div class="rr-countries">Mumbai · Delhi · Bangalore<br>Hyderabad · Chennai · Pune</div>
+        <div class="rr-fruits">
+          <div class="rr-fruits-label">Key Products</div>
+          <div class="rr-fruit-chips">
+            <span class="rr-chip">Imported Kiwi</span>
+            <span class="rr-chip">Apples</span>
+          </div>
+        </div>
+        <div class="rr-status">Active</div>
+      </div>
+    </div>
+
+    <!-- Sourcing Origins -->
+    <div class="sourcing-section">
+      <div class="sh-label">Where We Source</div>
+      <h2 class="sh-title" style="font-family:'Instrument Serif',serif;font-size:40px;">Farm Origins &amp; <em>Source Countries</em></h2>
+      <div class="sourcing-grid stagger-grid">
+        <div class="src-card">
+          <div class="src-flag">🇮🇳</div>
+          <div class="src-country">India</div>
+          <div class="src-fruits">Alphonso Mangoes, Thompson Grapes, Pomegranate, Banana, Coconut</div>
+        </div>
+        <div class="src-card">
+          <div class="src-flag">🇳🇿</div>
+          <div class="src-country">New Zealand</div>
+          <div class="src-fruits">Zespri Kiwifruit (Gold & Green), Royal Gala Apples, Fuji Apples</div>
+        </div>
+        <div class="src-card">
+          <div class="src-flag">🇪🇬</div>
+          <div class="src-country">Egypt</div>
+          <div class="src-fruits">Navel Oranges, Valencia Oranges, Mandarin, Pomegranate</div>
+        </div>
+        <div class="src-card">
+          <div class="src-flag">🇨🇱</div>
+          <div class="src-country">Chile</div>
+          <div class="src-fruits">Green Kiwifruit, Table Grapes, Nectarines, Plums</div>
+        </div>
+        <div class="src-card">
+          <div class="src-flag">🇿🇦</div>
+          <div class="src-country">South Africa</div>
+          <div class="src-fruits">Navel Oranges, Grapes, Apples, Pears, Citrus range</div>
+        </div>
+        <div class="src-card">
+          <div class="src-flag">🇺🇸</div>
+          <div class="src-country">USA</div>
+          <div class="src-fruits">Washington Apples, California Grapes, Cherries, Pears</div>
+        </div>
+        <div class="src-card">
+          <div class="src-flag">🇵🇭</div>
+          <div class="src-country">Philippines</div>
+          <div class="src-fruits">Cavendish Bananas, Pineapples, Mangoes</div>
+        </div>
+        <div class="src-card">
+          <div class="src-flag">🇰🇪</div>
+          <div class="src-country">Kenya</div>
+          <div class="src-fruits">Hass Avocados, Mangoes, Passion Fruit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     ABOUT PAGE
+══════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="about-hero-strip">
+    <div>
+      <h1 class="ahs-title">Bridging Orchards<br>to <em>Global Markets</em></h1>
+    </div>
+    <div>
+      <p class="ahs-text">H.A.H AGRO was founded with a simple belief: the best fresh produce in the world should be accessible to importers and consumers everywhere — without compromise on quality or integrity.</p>
+      <p class="ahs-text">Based in Mumbai, India's most powerful trade gateway, we have built a reputation for reliability, freshness, and seamless supply chain execution since our founding.</p>
+    </div>
+  </div>
+
+  <div class="about-values">
+    <div class="pg-label">Our Core Values</div>
+    <h2 class="sh-title" style="font-family:'Instrument Serif',serif;font-size:40px;">What Drives <em>Everything</em> We Do</h2>
+    <div class="values-grid stagger-grid">
+      <div class="val-card">
+        <div class="val-num">01</div>
+        <div class="val-title">Uncompromising Quality</div>
+        <p class="val-text">Every fruit we handle is tested, graded, and verified before shipment. Our quality lab checks Brix levels, appearance, and residue standards — every batch, every time.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">02</div>
+        <div class="val-title">Cold Chain Integrity</div>
+        <p class="val-text">Freshness is lost in minutes without the right conditions. Our multi-temperature cold rooms, reefer trucks, and port logistics ensure the cold chain is never broken.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">03</div>
+        <div class="val-title">Farmer Relationships</div>
+        <p class="val-text">We believe in direct, fair, long-term partnerships with our farm sources. Better relationships mean better fruit, better traceability, and better pricing for our clients.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">04</div>
+        <div class="val-title">Regulatory Expertise</div>
+        <p class="val-text">APEDA, FSSAI, phytosanitary, customs clearance — we handle all documentation in-house. Our clients focus on their business; we handle the paperwork.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">05</div>
+        <div class="val-title">Responsive Service</div>
+        <p class="val-text">WhatsApp-first communication, dedicated account management, and 24-hour response to all trade enquiries. We operate at the speed of business.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">06</div>
+        <div class="val-title">Sustainable Trade</div>
+        <p class="val-text">We prioritize environmentally responsible sourcing, minimal food waste through precision logistics, and support for farmer welfare across our supply chain.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-timeline" style="padding:80px 60px;">
+    <div class="pg-label">Our Journey</div>
+    <h2 class="sh-title" style="font-family:'Instrument Serif',serif;font-size:40px;">Building <em>Bridges</em> Since Day One</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2018</div>
+        <div class="tl-content">
+          <div class="tl-title">Founded in Mumbai</div>
+          <p class="tl-text">H.A.H AGRO established in Mumbai with an initial focus on domestic distribution of imported kiwifruit and apples from New Zealand and USA.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2019</div>
+        <div class="tl-content">
+          <div class="tl-title">First Export Consignment</div>
+          <p class="tl-text">First export of Indian Alphonso mangoes to Dubai — establishing our flagship Middle East corridor and forging direct relationships with UAE importers.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021</div>
+        <div class="tl-content">
+          <div class="tl-title">Cold Storage Facility Launch</div>
+          <p class="tl-text">Commissioned our 2,000m² multi-temperature cold storage facility in Mumbai — enabling year-round supply continuity and expanded product range.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023</div>
+        <div class="tl-content">
+          <div class="tl-title">European Market Entry</div>
+          <p class="tl-text">Secured partnerships with Dutch and UK importers, adding Europe as a major export corridor for our Indian grapes and mangoes.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024</div>
+        <div class="tl-content">
+          <div class="tl-title">Southeast Asia Expansion</div>
+          <p class="tl-text">Expanded sourcing and distribution into Singapore, Malaysia and Thailand — adding avocados, pineapples and a broader tropical fruit range to our portfolio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════
+     CONTACT PAGE
+══════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="contact-page">
+
+    <div class="cp-left">
+      <div>
+        <h1 class="cp-title">Let's Talk<br><em>Fresh Trade</em></h1>
+        <p class="cp-desc">Whether you're a distributor, importer, supermarket chain, or HORECA buyer — we want to hear from you. Tell us your fruit requirements and we'll respond within 24 hours with pricing and availability.</p>
+      </div>
+
+      <div class="cp-info">
+        <div class="cp-info-item">
+          <div class="cpii-icon">📍</div>
+          <div>
+            <div class="cpii-label">Headquarters</div>
+            <div class="cpii-val">Mumbai, Maharashtra, India</div>
+          </div>
+        </div>
+        <div class="cp-info-item">
+          <div class="cpii-icon">💬</div>
+          <div>
+            <div class="cpii-label">WhatsApp (Preferred)</div>
+            <div class="cpii-val">Direct line to sourcing team</div>
+          </div>
+        </div>
+        <div class="cp-info-item">
+          <div class="cpii-icon">📸</div>
+          <div>
+            <div class="cpii-label">Instagram</div>
+            <div class="cpii-val">@hah.agrofresh</div>
+          </div>
+        </div>
+        <div class="cp-info-item">
+          <div class="cpii-icon">⏱️</div>
+          <div>
+            <div class="cpii-label">Response Time</div>
+            <div class="cpii-val">Within 24 business hours</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-social">
+        <button class="cp-soc-btn">📸 Instagram</button>
+        <button class="cp-soc-btn">💬 WhatsApp</button>
+        <button class="cp-soc-btn">✉️ Email</button>
+      </div>
+    </div>
+
+    <div class="cp-right">
+      <div class="cp-form-title">Send an Enquiry</div>
+      <div class="cp-form-sub">Fill in your sourcing requirements and we'll respond with full details including pricing, MOQ, and delivery timelines.</div>
+
+      <div class="cp-form">
+        <div class="cf-row">
+          <div class="cf-group">
+            <label class="cf-label">Your Name</label>
+            <input class="cf-input" type="text" placeholder="Rajesh Kumar">
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Company</label>
+            <input class="cf-input" type="text" placeholder="Fresh Trading Co.">
+          </div>
+        </div>
+        <div class="cf-row">
+          <div class="cf-group">
+            <label class="cf-label">Email</label>
+            <input class="cf-input" type="email" placeholder="you@company.com">
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Phone / WhatsApp</label>
+            <input class="cf-input" type="tel" placeholder="+971 50 ...">
+          </div>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Country / Destination</label>
+          <select class="cf-select">
+            <option value="">Select your country...</option>
+            <option>UAE</option>
+            <option>Saudi Arabia</option>
+            <option>United Kingdom</option>
+            <option>Netherlands</option>
+            <option>Singapore</option>
+            <option>Malaysia</option>
+            <option>India (Domestic)</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Fruits Required</label>
+          <select class="cf-select">
+            <option value="">Select product category...</option>
+            <option>Alphonso Mangoes</option>
+            <option>Seedless Grapes (Indian)</option>
+            <option>Kiwifruit — Gold / Green</option>
+            <option>Premium Apples</option>
+            <option>Citrus — Oranges / Lemons</option>
+            <option>Avocados</option>
+            <option>Tropical Mix</option>
+            <option>Multiple / Mixed Order</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Message & Volume Requirement</label>
+          <textarea class="cf-textarea" placeholder="Tell us your approximate weekly/monthly volume needs, any specific quality certifications required, and your preferred delivery schedule..."></textarea>
+        </div>
+        <button class="cf-submit">Send Enquiry</button>
+        <a href="https://wa.me/" class="cf-wa">
+          <svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Or Chat Directly on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER (shared) ── -->
+<footer class="site-footer">
+  <div class="sf-brand">
+    <div class="sf-logo">H.A.H <span>AGRO</span></div>
+    <p class="sf-tagline">Mumbai's premier fresh fruit import & export company. Farm-direct sourcing, cold-chain logistics, global distribution.</p>
+  </div>
+  <div>
+    <div class="sf-col-title">Pages</div>
+    <ul class="sf-links">
+      <li><button onclick="showPage('home')">Home</button></li>
+      <li><button onclick="showPage('products')">Products</button></li>
+      <li><button onclick="showPage('global')">Global Reach</button></li>
+      <li><button onclick="showPage('about')">About Us</button></li>
+    </ul>
+  </div>
+  <div>
+    <div class="sf-col-title">Products</div>
+    <ul class="sf-links">
+      <li><button onclick="showPage('products')">Mangoes</button></li>
+      <li><button onclick="showPage('products')">Kiwifruit</button></li>
+      <li><button onclick="showPage('products')">Apples</button></li>
+      <li><button onclick="showPage('products')">Grapes</button></li>
+      <li><button onclick="showPage('products')">Citrus</button></li>
+    </ul>
+  </div>
+  <div>
+    <div class="sf-col-title">Contact</div>
+    <ul class="sf-links">
+      <li><button onclick="showPage('contact')">Send Enquiry</button></li>
+      <li><button>WhatsApp</button></li>
+      <li><button>Instagram</button></li>
+      <li><button>Mumbai HQ</button></li>
+    </ul>
+  </div>
+</footer>
+<div class="sf-bottom">
+  <span class="sf-copy">© 2025 H.A.H Agro Fresh, Mumbai, India. All rights reserved.</span>
+  <span class="sf-copy">APEDA Reg. · FSSAI Licensed · HACCP Compliant</span>
+</div>
+
+<script>
+  // ── Page Router ──
+  function showPage(pageId) {
+    // Hide all
+    document.querySelectorAll('.page').forEach(p => {
+      p.classList.remove('active', 'page-enter');
+    });
+
+    // Show target
+    const target = document.getElementById('page-' + pageId);
+    if (target) {
+      target.classList.add('active');
+      setTimeout(() => target.classList.add('page-enter'), 10);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Update nav
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    const navMap = { home: 0, products: 1, global: 2, about: 3, contact: 4 };
+    const navBtns = document.querySelectorAll('.nav-btn');
+    if (navBtns[navMap[pageId]]) navBtns[navMap[pageId]].classList.add('active');
+
+    // Re-trigger scroll reveals
+    setTimeout(triggerReveal, 100);
+  }
+
+  // ── Product Filter ──
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.pmc').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // ── Scroll Reveal ──
+  function triggerReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-up:not(.visible), .fade-in:not(.visible), .stagger-grid:not(.visible)').forEach(el => observer.observe(el));
+  }
+
+  // Init
+  triggerReveal();
+
+  // ── Animate numbers ──
+  function animateNumbers() {
+    document.querySelectorAll('.hs-num').forEach(el => {
+      const text = el.innerHTML;
+      const match = text.match(/(\d+)/);
+      if (match) {
+        const target = parseInt(match[1]);
+        let current = 0;
+        const step = target / 40;
+        const interval = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.innerHTML = text.replace(/(\d+)/, Math.round(current));
+          if (current >= target) clearInterval(interval);
+        }, 30);
+      }
+    });
+  }
+  setTimeout(animateNumbers, 300);
+</script>
+</body>
+</html>

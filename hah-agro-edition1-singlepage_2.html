@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.A.H AGRO — Farm to Table, Naturally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1a0e;
+    --forest: #1a3320;
+    --moss: #2d5a3d;
+    --sage: #4a7c59;
+    --leaf: #7ab648;
+    --gold: #c9a227;
+    --amber: #e8b84b;
+    --cream: #f5f0e8;
+    --white: #fafaf7;
+    --mist: rgba(245,240,232,0.07);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--amber);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,162,39,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(13,26,14,0.92);
+    backdrop-filter: blur(12px);
+    padding: 16px 60px;
+    border-bottom: 1px solid rgba(201,162,39,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--cream);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px 28px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-weight: 400;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(45,90,61,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(122,182,72,0.1) 0%, transparent 50%),
+                var(--ink);
+  }
+
+  /* Animated floating fruit orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: floatOrb linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatOrb {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* SVG Leaf decorations */
+  .leaf-deco {
+    position: absolute;
+    opacity: 0.08;
+    animation: sway 6s ease-in-out infinite;
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--amber);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 9vw, 130px);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--cream);
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--leaf);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 16px; font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 16px 40px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--amber); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: var(--cream);
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 400;
+    display: flex; align-items: center; gap: 12px;
+    transition: gap 0.3s, color 0.3s;
+  }
+  .btn-ghost:hover { gap: 20px; color: var(--amber); }
+  .btn-ghost::after {
+    content: '→';
+    font-size: 16px;
+  }
+
+  .hero-stats {
+    position: absolute; right: 60px; bottom: 80px;
+    display: flex; flex-direction: column; gap: 40px;
+    opacity: 0; animation: fadeLeft 0.8s 1.1s forwards;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 60px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+    opacity: 0; animation: fadeUp 1s 1.3s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%,100% { transform: scaleY(1); opacity: 0.6; }
+    50% { transform: scaleY(0.5); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    border-top: 1px solid rgba(201,162,39,0.2);
+    border-bottom: 1px solid rgba(201,162,39,0.2);
+    padding: 20px 0;
+    background: var(--forest);
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 80px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    display: flex; align-items: center; gap: 24px;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--amber);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+  .section-title em { font-style: italic; color: var(--leaf); }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    background: var(--ink);
+  }
+
+  .about-visual {
+    position: relative;
+    height: 600px;
+  }
+  .about-card {
+    position: absolute;
+    background: var(--forest);
+    border: 1px solid rgba(201,162,39,0.15);
+    overflow: hidden;
+  }
+  .about-card-main {
+    width: 75%; height: 75%;
+    top: 0; left: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-card-accent {
+    width: 55%; height: 45%;
+    bottom: 0; right: 0;
+    background: var(--moss);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Fruit SVG illustrations */
+  .fruit-svg { width: 70%; height: 70%; }
+
+  .about-text { padding-left: 20px; }
+  .about-text p {
+    font-size: 17px; font-weight: 300; line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+    margin-top: 32px;
+  }
+  .about-text p + p { margin-top: 20px; }
+
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 40px;
+  }
+  .tag {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px 20px;
+    border: 1px solid rgba(201,162,39,0.3);
+    color: rgba(245,240,232,0.6);
+    transition: all 0.3s;
+  }
+  .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── PRODUCTS ── */
+  #products {
+    background: var(--forest);
+  }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    background: var(--ink);
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    group: true;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,26,14,0.9) 0%, transparent 50%);
+    z-index: 1;
+  }
+  .product-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .product-card:hover .product-inner { transform: scale(1.05); }
+  .product-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 32px;
+    z-index: 2;
+    transform: translateY(10px);
+    transition: transform 0.4s;
+  }
+  .product-card:hover .product-info { transform: translateY(0); }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300;
+    color: var(--cream);
+    display: block;
+  }
+  .product-origin {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--amber);
+    margin-top: 4px;
+    display: block;
+  }
+  .product-detail {
+    font-size: 14px;
+    color: rgba(245,240,232,0.5);
+    margin-top: 8px;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s;
+  }
+  .product-card:hover .product-detail { max-height: 60px; }
+
+  /* Real photo backgrounds for product cards */
+  .product-inner img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    display: block;
+  }
+  .product-card:hover .product-inner img { transform: scale(1.08); }
+
+  /* ── PROCESS ── */
+  #process { background: var(--ink); }
+
+  .process-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 60px;
+  }
+  .process-step {
+    background: var(--forest);
+    padding: 48px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .process-step:hover { background: var(--moss); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; font-weight: 300;
+    color: rgba(201,162,39,0.1);
+    line-height: 1;
+    position: absolute; top: 20px; right: 20px;
+    transition: color 0.4s;
+  }
+  .process-step:hover .step-num { color: rgba(201,162,39,0.2); }
+  .step-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 24px;
+    color: var(--leaf);
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(245,240,232,0.5);
+    font-weight: 300;
+  }
+
+  /* ── GLOBAL REACH ── */
+  #reach {
+    background: var(--forest);
+    text-align: center;
+  }
+  .reach-header { margin-bottom: 80px; }
+
+  .globe-container {
+    position: relative;
+    width: 500px; height: 500px;
+    margin: 0 auto 60px;
+  }
+  .globe-ring {
+    position: absolute;
+    border: 1px solid rgba(201,162,39,0.15);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: spin linear infinite;
+  }
+  @keyframes spin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .regions-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 60px;
+  }
+  .region-card {
+    background: var(--ink);
+    padding: 40px 32px;
+    text-align: left;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .region-card:hover { border-color: var(--gold); background: rgba(201,162,39,0.05); }
+  .region-flag { font-size: 32px; margin-bottom: 16px; display: block; }
+  .region-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+    color: var(--cream); margin-bottom: 8px;
+  }
+  .region-detail {
+    font-size: 12px; letter-spacing: 1px;
+    color: rgba(245,240,232,0.4);
+    font-weight: 300;
+  }
+
+  /* ── INFRA ── */
+  #infrastructure { background: var(--ink); }
+  .infra-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2px; margin-top: 60px;
+  }
+  .infra-cell {
+    background: var(--forest);
+    padding: 48px 40px;
+    position: relative; overflow: hidden;
+    min-height: 280px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .infra-cell.span-2 { grid-row: span 2; justify-content: space-between; }
+  .infra-cell::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(122,182,72,0.05), transparent);
+    pointer-events: none;
+  }
+  .infra-icon-lg {
+    font-size: 80px;
+    position: absolute; top: 24px; right: 24px;
+    opacity: 0.15;
+  }
+  .infra-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400;
+    color: var(--cream); margin-bottom: 8px;
+  }
+  .infra-desc {
+    font-size: 14px; line-height: 1.6;
+    color: rgba(245,240,232,0.5); font-weight: 300;
+  }
+  .infra-metric {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 300;
+    color: var(--leaf); line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    background: var(--moss);
+    text-align: center;
+  }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px; margin-top: 60px;
+  }
+  .why-item {
+    padding: 48px 32px;
+    border: 1px solid rgba(245,240,232,0.1);
+    transition: border-color 0.3s, transform 0.3s;
+    text-align: left;
+  }
+  .why-item:hover { border-color: var(--gold); transform: translateY(-8px); }
+  .why-icon-wrap {
+    width: 56px; height: 56px;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+  }
+  .why-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--cream); margin-bottom: 12px;
+  }
+  .why-text {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(245,240,232,0.6); font-weight: 300;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--ink); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 60px;
+  }
+  .testi-card {
+    background: var(--forest);
+    padding: 48px 40px;
+    position: relative;
+  }
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; font-weight: 300;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 0.5;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .testi-text {
+    font-size: 16px; line-height: 1.7;
+    color: rgba(245,240,232,0.7);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 32px;
+  }
+  .testi-author { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); }
+  .testi-org { font-size: 12px; color: rgba(245,240,232,0.4); margin-top: 4px; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--forest);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .contact-info { padding-right: 40px; }
+  .contact-info p {
+    font-size: 16px; line-height: 1.8; font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    margin-top: 32px;
+  }
+  .contact-details { margin-top: 48px; display: flex; flex-direction: column; gap: 24px; }
+  .contact-detail {
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .cd-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border: 1px solid rgba(201,162,39,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 16px;
+  }
+  .cd-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.4); }
+  .cd-value { font-size: 15px; color: var(--cream); margin-top: 4px; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.5); }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(13,26,14,0.5);
+    border: 1px solid rgba(201,162,39,0.2);
+    color: var(--cream);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+    cursor: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select { appearance: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .whatsapp-btn {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: #25D366;
+    color: white;
+    padding: 16px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    border: none;
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: background 0.3s;
+  }
+  .whatsapp-btn:hover { background: #1ebe5d; }
+  .submit-btn {
+    background: var(--gold); color: var(--ink);
+    padding: 16px; border: none;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    cursor: none; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; transition: background 0.3s;
+  }
+  .submit-btn:hover { background: var(--amber); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(201,162,39,0.1);
+    padding: 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy {
+    font-size: 11px; letter-spacing: 1px;
+    color: rgba(245,240,232,0.3);
+  }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.4); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--amber); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* Stagger children */
+  .stagger > * { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .stagger.visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+  .stagger.visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+  .stagger.visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+  .stagger.visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+  .stagger.visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
+  .stagger.visible > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.6s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    section { padding: 80px 24px; }
+    .hero-content { padding: 0 24px; }
+    .hero-stats { display: none; }
+    #about { grid-template-columns: 1fr; }
+    .about-visual { height: 300px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .regions-grid { grid-template-columns: 1fr 1fr; }
+    .infra-grid { grid-template-columns: 1fr; }
+    .infra-cell.span-2 { grid-row: span 1; }
+    .why-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">H.A.H <span>AGRO</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#reach">Global Reach</a></li>
+    <li><a href="#infrastructure">Infrastructure</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/" class="nav-cta">WhatsApp Us</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Floating orbs -->
+  <div id="orbs-container"></div>
+
+  <!-- Big decorative leaf SVG -->
+  <svg class="leaf-deco" style="width:600px;top:-100px;right:-150px;" viewBox="0 0 200 200" fill="none">
+    <path d="M100 10 Q180 40 190 100 Q180 160 100 190 Q20 160 10 100 Q20 40 100 10Z" fill="var(--leaf)" />
+    <path d="M100 10 Q100 100 100 190M50 40 Q100 80 150 40M30 100 Q100 90 170 100M50 160 Q100 130 150 160" stroke="var(--ink)" stroke-width="1.5" fill="none" opacity="0.4"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Mumbai, India · Est. 2018</div>
+    <h1 class="hero-title">
+      Fresh from<br>
+      <em>Farm to</em><br>
+      Table
+    </h1>
+    <p class="hero-sub">H.A.H AGRO bridges the world's finest orchards with your table. Premium import & export of seasonal fresh fruits, delivered with cold-chain precision from Mumbai.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#contact" class="btn-ghost">Request a Quote</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">20<span>+</span></div>
+      <div class="stat-label">Countries Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-label">Fruit Varieties</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5<span>k+</span></div>
+      <div class="stat-label">Tonnes / Year</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>🍎 Premium Apples</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🥝 New Zealand Kiwi</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🍇 Seedless Grapes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🥭 Alphonso Mangoes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🍊 Navel Oranges</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🍌 Cavendish Bananas</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🍓 Fresh Strawberries</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Cold Chain Logistics</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>B2B Import · Export</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Mumbai · India</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>🍎 Premium Apples</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🥝 New Zealand Kiwi</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🍇 Seedless Grapes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🥭 Alphonso Mangoes</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🍊 Navel Oranges</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🍌 Cavendish Bananas</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>🍓 Fresh Strawberries</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Cold Chain Logistics</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>B2B Import · Export</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Mumbai · India</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-visual reveal-left">
+    <div class="about-card about-card-main">
+      <svg viewBox="0 0 200 200" class="fruit-svg" fill="none">
+        <!-- Apple illustration -->
+        <circle cx="100" cy="110" r="70" fill="#8B1A1A" opacity="0.7"/>
+        <ellipse cx="100" cy="110" rx="70" ry="65" fill="url(#appleGrad)"/>
+        <path d="M100 40 Q110 20 120 25" stroke="#4a7c59" stroke-width="3" fill="none"/>
+        <ellipse cx="118" cy="24" rx="12" ry="7" fill="#4a7c59" transform="rotate(-20 118 24)"/>
+        <path d="M75 80 Q95 70 115 80" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+        <defs>
+          <radialGradient id="appleGrad" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#e05555"/>
+            <stop offset="100%" stop-color="#6b1010"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="about-card about-card-accent">
+      <svg viewBox="0 0 120 120" style="width:60%;height:60%" fill="none">
+        <!-- Kiwi cross-section -->
+        <circle cx="60" cy="60" r="50" fill="#3d2010"/>
+        <circle cx="60" cy="60" r="40" fill="#c8a84b" opacity="0.3"/>
+        <circle cx="60" cy="60" r="30" fill="#7ab648" opacity="0.6"/>
+        <circle cx="60" cy="60" r="10" fill="#c8a84b" opacity="0.8"/>
+        <!-- Seeds -->
+        <ellipse cx="40" cy="50" rx="4" ry="6" fill="#1a1a1a" transform="rotate(-30 40 50)"/>
+        <ellipse cx="50" cy="35" rx="4" ry="6" fill="#1a1a1a" transform="rotate(10 50 35)"/>
+        <ellipse cx="70" cy="35" rx="4" ry="6" fill="#1a1a1a" transform="rotate(-10 70 35)"/>
+        <ellipse cx="80" cy="50" rx="4" ry="6" fill="#1a1a1a" transform="rotate(30 80 50)"/>
+        <ellipse cx="75" cy="70" rx="4" ry="6" fill="#1a1a1a" transform="rotate(50 75 70)"/>
+        <ellipse cx="60" cy="80" rx="4" ry="6" fill="#1a1a1a"/>
+        <ellipse cx="45" cy="70" rx="4" ry="6" fill="#1a1a1a" transform="rotate(-50 45 70)"/>
+      </svg>
+    </div>
+    <!-- Floating badge -->
+    <div style="position:absolute;top:50%;right:-30px;transform:translateY(-50%);background:var(--gold);color:var(--ink);padding:20px;text-align:center;min-width:100px;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-height:1;">7+</div>
+      <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Years<br>Excellence</div>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <div class="section-label reveal">Our Story</div>
+    <h2 class="section-title reveal">Connecting Orchards<br>to <em>Global Markets</em></h2>
+    <p class="reveal">Based in Mumbai — India's premier trade gateway — H.A.H AGRO has spent years building direct relationships with orchards and farms across the globe. We believe fresh fruit shouldn't lose its integrity on the way to your door.</p>
+    <p class="reveal">Our end-to-end cold chain infrastructure ensures that every kiwi, every apple, every mango reaches its destination in perfect condition — no matter where in the world that destination may be.</p>
+    <div class="about-tags stagger reveal">
+      <span class="tag">B2B Export</span>
+      <span class="tag">Cold Chain</span>
+      <span class="tag">Farm Sourcing</span>
+      <span class="tag">Global Logistics</span>
+      <span class="tag">Quality Assured</span>
+      <span class="tag">Seasonal Produce</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label reveal">Our Products</div>
+      <h2 class="section-title reveal">The World's Finest<br><em>Seasonal Fruits</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost reveal" style="color:var(--cream)">Request Full Catalogue</a>
+  </div>
+
+  <div class="products-grid stagger">
+    <div class="product-card prod-apple">
+      <div class="product-inner">
+        <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&q=80&fit=crop" alt="Royal Gala Apples" loading="lazy">
+      </div>
+      <div class="product-info">
+        <span class="product-name">Royal Gala Apple</span>
+        <span class="product-origin">New Zealand · USA · India</span>
+        <p class="product-detail">Crisp, sweet variety — year-round availability. Ideal for retail & food service distribution.</p>
+      </div>
+    </div>
+
+    <div class="product-card prod-kiwi">
+      <div class="product-inner">
+        <img src="https://images.unsplash.com/photo-1585059895524-72359e06133a?w=600&q=80&fit=crop" alt="Gold Kiwifruit" loading="lazy">
+      </div>
+      <div class="product-info">
+        <span class="product-name">Gold Kiwifruit</span>
+        <span class="product-origin">New Zealand · Chile</span>
+        <p class="product-detail">Premium gold variety with tropical sweetness. High-demand in Gulf & Southeast Asia markets.</p>
+      </div>
+    </div>
+
+    <div class="product-card prod-mango">
+      <div class="product-inner">
+        <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&q=80&fit=crop" alt="Alphonso Mango" loading="lazy">
+      </div>
+      <div class="product-info">
+        <span class="product-name">Alphonso Mango</span>
+        <span class="product-origin">Ratnagiri, India</span>
+        <p class="product-detail">The King of Mangoes — GI tagged, exported to UAE, UK, and USA. Seasonal peak: April–June.</p>
+      </div>
+    </div>
+
+    <div class="product-card prod-grape">
+      <div class="product-inner">
+        <img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&q=80&fit=crop" alt="Thompson Seedless Grapes" loading="lazy">
+      </div>
+      <div class="product-info">
+        <span class="product-name">Thompson Seedless</span>
+        <span class="product-origin">Nashik, India</span>
+        <p class="product-detail">India's #1 export grape — supplied to Russia, Netherlands & Middle East. Year-round cold storage.</p>
+      </div>
+    </div>
+
+    <div class="product-card prod-orange">
+      <div class="product-inner">
+        <img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=600&q=80&fit=crop" alt="Navel Orange" loading="lazy">
+      </div>
+      <div class="product-info">
+        <span class="product-name">Navel Orange</span>
+        <span class="product-origin">Egypt · South Africa</span>
+        <p class="product-detail">Premium navel variety with high Brix content. Sourced direct from certified Egyptian growers.</p>
+      </div>
+    </div>
+
+    <div class="product-card prod-banana">
+      <div class="product-inner">
+        <img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=600&q=80&fit=crop" alt="Cavendish Banana" loading="lazy">
+      </div>
+      <div class="product-info">
+        <span class="product-name">Cavendish Banana</span>
+        <span class="product-origin">Ecuador · Philippines</span>
+        <p class="product-detail">Grade A Cavendish in controlled ripening. Distributed to supermarkets and HORECA across India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process">
+  <div class="section-label reveal">How We Work</div>
+  <h2 class="section-title reveal">From <em>Orchard</em> to Your Door</h2>
+
+  <div class="process-grid stagger">
+    <div class="process-step">
+      <span class="step-num">01</span>
+      <svg class="step-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M24 4C24 4 8 14 8 28a16 16 0 0032 0C40 14 24 4 24 4z"/>
+        <path d="M24 4v36M14 16l20 20"/>
+      </svg>
+      <h3 class="step-title">Source & Procure</h3>
+      <p class="step-desc">We maintain direct relationships with certified farms in 15+ countries — from New Zealand kiwi growers to Indian mango orchards.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">02</span>
+      <svg class="step-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="8" y="16" width="32" height="24" rx="2"/>
+        <path d="M16 16V12a8 8 0 0116 0v4"/>
+        <circle cx="24" cy="28" r="4"/>
+      </svg>
+      <h3 class="step-title">Quality Check</h3>
+      <p class="step-desc">Every shipment undergoes rigorous Brix testing, size grading, and visual inspection before packaging and dispatch.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">03</span>
+      <svg class="step-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="4" y="20" width="40" height="20" rx="3"/>
+        <path d="M4 28h40M12 20V14a4 4 0 018 0M28 20V14a4 4 0 018 0"/>
+        <circle cx="12" cy="40" r="4" fill="currentColor" opacity="0.3"/>
+        <circle cx="36" cy="40" r="4" fill="currentColor" opacity="0.3"/>
+      </svg>
+      <h3 class="step-title">Cold Chain</h3>
+      <p class="step-desc">Refrigerated containers, climate-controlled warehouses, and reefer trucks maintain fruit integrity throughout transit.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">04</span>
+      <svg class="step-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="20" r="10"/>
+        <path d="M4 44c0-11 8-18 20-18s20 7 20 18"/>
+        <path d="M24 10v20M18 16l6-6 6 6"/>
+      </svg>
+      <h3 class="step-title">Deliver & Delight</h3>
+      <p class="step-desc">On-time delivery to ports, distribution centers, and retail points globally — with full documentation support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── GLOBAL REACH ── -->
+<section id="reach">
+  <div class="reach-header">
+    <div class="section-label reveal" style="justify-content:center;margin:0 auto 20px;">Global Network</div>
+    <h2 class="section-title reveal">Fruits That <em>Cross Borders</em></h2>
+    <p style="margin-top:20px;color:rgba(245,240,232,0.5);font-size:16px;font-weight:300;max-width:500px;margin-left:auto;margin-right:auto;" class="reveal">Supplying importers, distributors, and retail chains across 4 continents from our base in Mumbai.</p>
+  </div>
+
+  <!-- Animated Globe SVG -->
+  <div class="globe-container reveal">
+    <div class="globe-ring" style="width:200px;height:200px;animation-duration:12s;"></div>
+    <div class="globe-ring" style="width:300px;height:300px;animation-duration:18s;animation-direction:reverse;"></div>
+    <div class="globe-ring" style="width:400px;height:400px;animation-duration:24s;"></div>
+    <svg viewBox="0 0 500 500" style="position:absolute;top:0;left:0;width:100%;height:100%;" fill="none">
+      <!-- Globe outline -->
+      <circle cx="250" cy="250" r="180" stroke="rgba(201,162,39,0.2)" stroke-width="1"/>
+      <circle cx="250" cy="250" r="180" fill="rgba(26,51,32,0.3)"/>
+      <!-- Meridians -->
+      <ellipse cx="250" cy="250" rx="120" ry="180" stroke="rgba(201,162,39,0.1)" stroke-width="0.8"/>
+      <ellipse cx="250" cy="250" rx="60" ry="180" stroke="rgba(201,162,39,0.1)" stroke-width="0.8"/>
+      <line x1="70" y1="250" x2="430" y2="250" stroke="rgba(201,162,39,0.1)" stroke-width="0.8"/>
+      <ellipse cx="250" cy="250" rx="180" ry="60" stroke="rgba(201,162,39,0.1)" stroke-width="0.8"/>
+      <!-- City dots -->
+      <circle cx="275" cy="220" r="5" fill="var(--gold)"/><!-- Mumbai -->
+      <text x="283" y="218" fill="var(--amber)" font-size="10" font-family="DM Sans">Mumbai</text>
+      <circle cx="330" cy="200" r="4" fill="var(--leaf)" opacity="0.8"/>
+      <text x="336" y="198" fill="rgba(245,240,232,0.5)" font-size="9" font-family="DM Sans">Dubai</text>
+      <circle cx="220" cy="180" r="4" fill="var(--leaf)" opacity="0.8"/>
+      <text x="226" y="178" fill="rgba(245,240,232,0.5)" font-size="9" font-family="DM Sans">Europe</text>
+      <circle cx="350" cy="250" r="4" fill="var(--leaf)" opacity="0.8"/>
+      <text x="356" y="248" fill="rgba(245,240,232,0.5)" font-size="9" font-family="DM Sans">SE Asia</text>
+      <circle cx="160" cy="230" r="4" fill="var(--leaf)" opacity="0.8"/>
+      <text x="120" y="228" fill="rgba(245,240,232,0.5)" font-size="9" font-family="DM Sans">UK</text>
+      <!-- Connection lines -->
+      <line x1="275" y1="220" x2="330" y2="200" stroke="rgba(201,162,39,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="275" y1="220" x2="220" y2="180" stroke="rgba(201,162,39,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="275" y1="220" x2="350" y2="250" stroke="rgba(201,162,39,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="275" y1="220" x2="160" y2="230" stroke="rgba(201,162,39,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+    </svg>
+  </div>
+
+  <div class="regions-grid stagger">
+    <div class="region-card">
+      <span class="region-flag">🇦🇪</span>
+      <div class="region-name">Middle East</div>
+      <div class="region-detail">UAE · KSA · Qatar · Kuwait<br>Primary export corridor</div>
+    </div>
+    <div class="region-card">
+      <span class="region-flag">🇬🇧</span>
+      <div class="region-name">Europe</div>
+      <div class="region-detail">UK · Netherlands · Germany<br>Premium retail chains</div>
+    </div>
+    <div class="region-card">
+      <span class="region-flag">🇸🇬</span>
+      <div class="region-name">Southeast Asia</div>
+      <div class="region-detail">Singapore · Malaysia · Thailand<br>Growing B2B channel</div>
+    </div>
+    <div class="region-card">
+      <span class="region-flag">🇮🇳</span>
+      <div class="region-name">Domestic India</div>
+      <div class="region-detail">Mumbai · Delhi · Bangalore<br>HORECA & Retail</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INFRASTRUCTURE ── -->
+<section id="infrastructure">
+  <div class="section-label reveal">Our Infrastructure</div>
+  <h2 class="section-title reveal">Built for <em>Scale &</em><br><em>Freshness</em></h2>
+
+  <div class="infra-grid">
+    <div class="infra-cell span-2 reveal-left">
+      <span class="infra-icon-lg">❄️</span>
+      <div>
+        <div class="infra-metric">−2°C</div>
+        <div class="infra-title">Cold Storage Facility</div>
+        <div class="infra-desc">Multi-temperature cold rooms at our Mumbai warehouse maintain optimal freshness conditions for each fruit category — from sub-zero berry storage to tropical fruit ripening chambers.</div>
+      </div>
+      <div style="display:flex;gap:40px;margin-top:40px;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--leaf)">2,000m²</div>
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-top:4px;">Storage Area</div>
+        </div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--leaf)">24/7</div>
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-top:4px;">Monitoring</div>
+        </div>
+      </div>
+    </div>
+    <div class="infra-cell reveal">
+      <span class="infra-icon-lg">🚛</span>
+      <div class="infra-title">Reefer Fleet</div>
+      <div class="infra-desc">Temperature-controlled trucks for last-mile delivery across Mumbai and Maharashtra.</div>
+    </div>
+    <div class="infra-cell reveal">
+      <span class="infra-icon-lg">🚢</span>
+      <div class="infra-title">Port Operations</div>
+      <div class="infra-desc">Direct access to JNPT — India's largest container port — for seamless international dispatch.</div>
+    </div>
+    <div class="infra-cell reveal">
+      <span class="infra-icon-lg">📦</span>
+      <div class="infra-title">Packaging Unit</div>
+      <div class="infra-desc">In-house grading, washing, and packaging lines ensuring export-quality presentation.</div>
+    </div>
+    <div class="infra-cell reveal">
+      <span class="infra-icon-lg">🔬</span>
+      <div class="infra-title">Quality Lab</div>
+      <div class="infra-desc">Brix testing, pesticide residue checks, and visual grading at every intake and dispatch stage.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section id="why">
+  <div class="section-label reveal" style="justify-content:center">Why H.A.H AGRO</div>
+  <h2 class="section-title reveal">Your Trusted Partner<br>in <em>Fresh Trade</em></h2>
+
+  <div class="why-grid stagger">
+    <div class="why-item">
+      <div class="why-icon-wrap">
+        <svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--gold)" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h3 class="why-heading">Quality Guaranteed</h3>
+      <p class="why-text">Every batch is tested, graded and certified. We reject anything that doesn't meet our strict freshness standards before it ever leaves the warehouse.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon-wrap">
+        <svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--gold)" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/>
+        </svg>
+      </div>
+      <h3 class="why-heading">Global Sourcing Network</h3>
+      <p class="why-text">Direct farm relationships across New Zealand, Chile, Egypt, South Africa and India mean better prices, traceability and seasonal variety for our clients.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon-wrap">
+        <svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--gold)" stroke-width="1.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h3 class="why-heading">End-to-End Cold Chain</h3>
+      <p class="why-text">From harvest to handoff, every link in our chain is temperature-monitored. HACCP and food safety protocols at every touchpoint.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon-wrap">
+        <svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--gold)" stroke-width="1.5">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+      </div>
+      <h3 class="why-heading">Dedicated Account Support</h3>
+      <p class="why-text">A single point of contact for all your procurement needs. WhatsApp-first communication means you get real answers, fast.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon-wrap">
+        <svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--gold)" stroke-width="1.5">
+          <rect x="1" y="3" width="15" height="13" rx="2"/>
+          <path d="M16 8h4a2 2 0 012 2v6a2 2 0 01-2 2h-1l-3 3v-3H9a2 2 0 01-2-2v-1"/>
+        </svg>
+      </div>
+      <h3 class="why-heading">Documentation & Compliance</h3>
+      <p class="why-text">Full phytosanitary, FSSAI, APEDA, and customs documentation handled in-house. Export from India without paperwork headaches.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon-wrap">
+        <svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--gold)" stroke-width="1.5">
+          <path d="M12 20V10M6 20V4M18 20v-6"/>
+        </svg>
+      </div>
+      <h3 class="why-heading">Competitive Pricing</h3>
+      <p class="why-text">By cutting out middlemen and building direct farm relationships, we pass the savings directly to our import/export clients globally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="section-label reveal">Client Voices</div>
+  <h2 class="section-title reveal">Trusted by <em>Importers</em><br>Worldwide</h2>
+
+  <div class="testi-grid stagger">
+    <div class="testi-card">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">HAH Agro has been our go-to supplier for Indian mangoes and grapes for three seasons now. Their quality consistency and documentation are second to none for the Dubai market.</p>
+      <div class="testi-author">Al-Rashid Trading</div>
+      <div class="testi-org">Dubai, UAE</div>
+    </div>
+    <div class="testi-card">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">The cold chain management is exceptional. Our kiwi shipments arrive in perfect condition every time — our retail partners notice the difference immediately.</p>
+      <div class="testi-author">FreshMart Distributors</div>
+      <div class="testi-org">Singapore</div>
+    </div>
+    <div class="testi-card">
+      <span class="testi-quote">"</span>
+      <p class="testi-text">Responsive, reliable, and genuinely knowledgeable about seasonal availability. HAH Agro treats every consignment as if it's their own business on the line.</p>
+      <div class="testi-author">Europa Fresh Ltd.</div>
+      <div class="testi-org">Amsterdam, Netherlands</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-title reveal">Start Your <em>Fresh</em><br><em>Trade</em> Journey</h2>
+    <p class="reveal">Ready to source premium fresh fruits for your market? Send us a sourcing enquiry and our team will respond with availability, pricing, and MOQ details within 24 hours.</p>
+
+    <div class="contact-details reveal">
+      <div class="contact-detail">
+        <div class="cd-icon">📍</div>
+        <div>
+          <div class="cd-label">Headquarters</div>
+          <div class="cd-value">Mumbai, Maharashtra, India</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">💬</div>
+        <div>
+          <div class="cd-label">WhatsApp</div>
+          <div class="cd-value">Direct line to our sourcing team</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">🌐</div>
+        <div>
+          <div class="cd-label">Instagram</div>
+          <div class="cd-value">@hah.agrofresh</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form reveal-right">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Rajesh Kumar">
+      </div>
+      <div class="form-group">
+        <label>Company Name</label>
+        <input type="text" placeholder="Fresh Trading Co.">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="rajesh@example.com">
+      </div>
+      <div class="form-group">
+        <label>Country</label>
+        <input type="text" placeholder="UAE, Singapore, UK...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Fruits Required</label>
+      <select>
+        <option value="">Select a category...</option>
+        <option>Apples — Premium Varieties</option>
+        <option>Kiwifruit — Gold & Green</option>
+        <option>Mangoes — Alphonso & Other</option>
+        <option>Grapes — Seedless Varieties</option>
+        <option>Oranges & Citrus</option>
+        <option>Tropical Fruits</option>
+        <option>Mixed — Multiple Varieties</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message / Quantity Requirement</label>
+      <textarea rows="4" placeholder="Tell us about your volume requirements, delivery destination, and any specific quality certifications you need..."></textarea>
+    </div>
+    <button class="submit-btn">Send Enquiry</button>
+    <a href="https://wa.me/" class="whatsapp-btn" style="display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;margin-top:8px;">
+      <svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">H.A.H <span>AGRO</span></div>
+  <div class="footer-copy">© 2025 H.A.H Agro Fresh. Mumbai, India. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#products">Products</a>
+    <a href="#reach">Global</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // ── Custom Cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // ── Nav scroll ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Floating orbs ──
+  const orbsContainer = document.getElementById('orbs-container');
+  const orbColors = ['#7ab64830','#c9a22730','#4a7c5930','#e8b84b20'];
+  const fruitEmojis = ['🍎','🥝','🍇','🥭','🍊','🍌','🍓','🍑'];
+
+  function createOrb() {
+    const orb = document.createElement('div');
+    orb.className = 'orb';
+    const size = Math.random() * 40 + 20;
+    orb.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      bottom: -${size}px;
+      background: ${orbColors[Math.floor(Math.random() * orbColors.length)]};
+      animation-duration: ${Math.random() * 10 + 8}s;
+      animation-delay: ${Math.random() * 4}s;
+      font-size: ${size * 0.7}px;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+      filter: none;
+      opacity: 0;
+    `;
+    orb.textContent = fruitEmojis[Math.floor(Math.random() * fruitEmojis.length)];
+    orbsContainer.appendChild(orb);
+    orb.addEventListener('animationend', () => orb.remove());
+  }
+
+  setInterval(createOrb, 2200);
+  for (let i = 0; i < 3; i++) setTimeout(createOrb, i * 700);
+
+  // ── Scroll Reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => observer.observe(el));
+
+  // ── Parallax hero ──
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const heroContent = document.querySelector('.hero-content');
+    const heroBg = document.querySelector('.hero-bg');
+    if (heroContent) heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+    if (heroBg) heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+  });
+</script>
+</body>
+</html>
